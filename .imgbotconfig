@@ -1,0 +1,6 @@
+{
+    "ignoredFiles": [
+        "paper/fig/*"
+    ],
+    "minKBReduced": 1000
+}

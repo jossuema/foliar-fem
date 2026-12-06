@@ -1,0 +1,42 @@
+# PyRadiomics 3.0.1 on the same masks as surf3d.py
+# Closes the gap: the PyRadiomics path is no longer MODELLED with skimage, it is
+# MEASURED.
+#
+# Captured 2026-08-19T21:41:32Z in a throwaway venv (pyradiomics 3.0.1,
+# numpy 1.26.4, SimpleITK 2.5.6), because PyRadiomics 3.0.1 requires numpy<2 and
+# cannot share the project environment. That venv is gone, so unlike the other
+# reference outputs in this directory this one was NOT re-run when the
+# repository was translated: the figures below are the original measurement and
+# only the surrounding text was put into English, taken verbatim from
+# pyrad3d.py's own print statements. To reproduce it, build the venv as the
+# module docstring describes and run `python3 pyrad3d.py`.
+
+============================================================================================
+SPHERE   exact area 12.5663706   exact volume 4.1887902   exact sphericity 1.0000000
+============================================================================================
+     n         h |  SurfaceArea     err % |   MeshVolume    err % |  VoxelVolume    err % |  Sphericity    err %
+--------------------------------------------------------------------------------------------
+   100  0.032323 |    13.697451   +9.0009 |     4.194599  +0.1387 |     4.196794  +0.1911 |    0.918272  -8.1728
+   200  0.016080 |    13.657603   +8.6838 |     4.189391  +0.0143 |     4.189927  +0.0271 |    0.920189  -7.9811
+   400  0.008020 |    13.674867   +8.8211 |     4.188987  +0.0047 |     4.189120  +0.0079 |    0.918968  -8.1032
+
+============================================================================================
+ELLIPSOID   exact area 12.4245489   exact volume 3.8117991   exact sphericity 0.9497810
+============================================================================================
+     n         h |  SurfaceArea     err % |   MeshVolume    err % |  VoxelVolume    err % |  Sphericity    err %
+--------------------------------------------------------------------------------------------
+   100  0.032323 |    13.518095   +8.8015 |     3.809080  -0.0713 |     3.811264  -0.0140 |    0.872533  -8.1332
+   200  0.016080 |    13.520053   +8.8173 |     3.810568  -0.0323 |     3.811111  -0.0180 |    0.872634  -8.1226
+   400  0.008020 |    13.525329   +8.8597 |     3.811621  -0.0047 |     3.811754  -0.0012 |    0.872454  -8.1415
+
+============================================================================================
+CONTRAST WITH THE skimage INFERENCE THE PAPER USED TO CARRY
+============================================================================================
+  surf3d.py modelled the PyRadiomics path with skimage.measure.marching_cubes
+  on the binary indicator at level 0.5, and reported:
+    sphere     +8.82 % (n=400)   sphericity 0.918987  (-8.10 %)
+    ellipsoid  +8.86 % (n=400)   sphericity 0.872475  (-8.14 %)
+  The rows above are PyRadiomics itself. If they agree, the inference
+  was correct and the paper can cite PyRadiomics by name.
+
+  pyradiomics v3.0.1   numpy 1.26.4   SimpleITK 2.5.6

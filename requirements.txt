@@ -1,0 +1,17 @@
+# Dependencies with an upper bound on the major version.
+#
+# The project is deterministic within a given environment: two runs on the same
+# versions give bit-identical output. The reference figures DO move between
+# versions of the geometry libraries, though -- a different set gave 20 989
+# triangles instead of 20 917, and once the mesh changes so does everything
+# measured on it.
+#
+# To reproduce the published figures use requirements-lock.txt.
+numpy>=1.24,<3
+scipy>=1.10,<2
+scikit-image>=0.20,<0.26
+scikit-fmm>=2023.4
+shapely>=2.0,<3
+triangle>=20220202
+matplotlib>=3.7,<4
+pandas>=2.0,<3
